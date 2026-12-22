@@ -44,13 +44,14 @@ dialog{border:0;border-radius:14px;padding:20px;width:min(360px,92vw)}dialog::ba
 @media(max-width:560px){.sidebar{position:fixed;top:auto;bottom:0}}
 textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}.teks{font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin:10px 0 22px}.cards .panel{margin:0}.cards h3{margin-top:10px;overflow-wrap:anywhere}
 @media(max-width:560px){.nav{display:flex;overflow-x:auto}.nav button{flex:0 0 68px}}
+.nav [data-page=atur]{display:none}body.admin .nav [data-page=atur]{display:flex}body.admin .nav [data-page=login]{display:none}body:not(.admin) :is([data-a]:not(.slot),.page-head .btn,[data-label=Aksi],#kabar th:nth-child(6),#santri th:nth-child(4),#sambang th:nth-child(5),#reset,#f-kabar){display:none!important}body:not(.admin) .slot{pointer-events:none}#f-login{max-width:360px;margin-top:14px}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
  <div class="brand"><div class="brand-mark">NT</div><div><strong>NURUT TAUHID</strong><small>PORTAL PESANTREN</small></div></div>
- <div><nav class="nav" id="nav"><div class="nav-group"><button class="active" data-page="dashboard" aria-label="Dashboard"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><span data-full="Dashboard" data-short="Beranda">Dashboard</span></button></div><div class="nav-group"><div class="nav-label">Santri</div><button data-page="santri" aria-label="Data Santri"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span data-full="Data Santri" data-short="Santri">Data Santri</span></button><button data-page="kabar" aria-label="Kabar Santri"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/></svg></span><span data-full="Kabar Santri" data-short="Kabar">Kabar Santri</span></button><button data-page="sambang" aria-label="Jadwal Sambang"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg></span><span data-full="Jadwal Sambang" data-short="Sambang">Jadwal Sambang</span></button></div><div class="nav-group"><div class="nav-label">Keuangan</div><button data-page="uang" aria-label="Uang Saku"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 10h18M15 15h3"/></svg></span><span data-full="Uang Saku" data-short="Saku">Uang Saku</span></button><button data-page="syahriah" aria-label="Tagihan Syahriah"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><span data-full="Tagihan Syahriah" data-short="Tagihan">Tagihan Syahriah</span></button></div></nav></div>
+ <div><nav class="nav" id="nav"><div class="nav-group"><button class="active" data-page="dashboard" aria-label="Dashboard"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><span data-full="Dashboard" data-short="Beranda">Dashboard</span></button></div><div class="nav-group"><div class="nav-label">Santri</div><button data-page="santri" aria-label="Data Santri"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span data-full="Data Santri" data-short="Santri">Data Santri</span></button><button data-page="kabar" aria-label="Kabar Santri"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/></svg></span><span data-full="Kabar Santri" data-short="Kabar">Kabar Santri</span></button><button data-page="sambang" aria-label="Jadwal Sambang"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg></span><span data-full="Jadwal Sambang" data-short="Sambang">Jadwal Sambang</span></button></div></nav></div>
  <div class="side-bottom">Pondok Pesantren Nurut Tauhid<br>Prototype tampilan · HTML statis</div>
 </aside>
 <main class="main">
@@ -95,25 +96,20 @@ textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);borde
  <div class="panel"><div class="panel-head"><div><h3>Update hari ini</h3><div class="panel-desc">Contoh ringkasan yang akan diterima wali santri</div></div><span class="pill">Hari ini</span></div><div class="table-wrap"><table><thead><tr><th>Santri</th><th>Kesehatan</th><th>Hafalan</th><th>Kegiatan</th><th>Wali</th></tr></thead><tbody><tr><td><b>Raka</b></td><td><span class="pill">Sehat ✓</span></td><td>Juz 29</td><td>Futsal</td><td>Bu Rina</td></tr><tr><td><b>Nisa</b></td><td><span class="pill">Sehat ✓</span></td><td>Juz 1</td><td>Setoran</td><td>Pak Hasan</td></tr><tr><td><b>Dimas</b></td><td><span class="pill wait">Perlu cek</span></td><td>Juz 30</td><td>Belajar</td><td>Bu Sari</td></tr></tbody></table></div></div>
  <div class="panel"><div class="panel-head"><h3>Contoh formulir kabar santri</h3><span class="pill dark">Tampilan saja</span></div><div class="form-grid"><div class="form-row"><label>Nama santri</label><select><option>Raka</option><option>Nisa</option><option>Dimas</option></select></div><div class="form-row"><label>Kesehatan</label><select><option>Sehat</option><option>Perlu pemeriksaan</option></select></div><div class="form-row"><label>Hafalan</label><input value="Juz 29"></div><div class="form-row"><label>Kegiatan</label><input value="Futsal"></div><div class="form-row full"><button class="btn" onclick="toast('Belum tersimpan — versi ini hanya HTML statis.')">Simpan kabar (demo)</button></div></div></div>
 </section>
-<section class="page" id="uang">
- <div class="page-head"><div><div class="eyebrow">Keuangan santri</div><h1 class="h1">Uang Saku</h1><div class="sub">Pantau saldo dan riwayat transaksi kartu santri.</div></div><button class="btn" onclick="toast('Pembaca kartu belum terhubung.')">▣ Simulasi tap kartu</button></div>
- <div class="stats"><div class="stat"><div class="stat-top">Saldo Raka</div><div class="stat-num">Rp200.000</div><div class="stat-note">Contoh saldo kartu</div></div><div class="stat"><div class="stat-top">Pengeluaran hari ini</div><div class="stat-num">Rp15.000</div><div class="stat-note">Jajan kantin</div></div><div class="stat"><div class="stat-top">Transaksi</div><div class="stat-num">3</div><div class="stat-note">Data simulasi</div></div><div class="stat"><div class="stat-top">Status kartu</div><div class="stat-num" style="font-size:20px;color:var(--green)">Aktif</div><div class="stat-note">Kartu santri Raka</div></div></div>
- <div class="panel"><div class="panel-head"><div><h3>Riwayat transaksi Raka</h3><div class="panel-desc">Contoh pencatatan uang saku</div></div></div><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Keterangan</th><th>Jenis</th><th>Nominal</th><th>Saldo</th></tr></thead><tbody><tr><td>07.10</td><td>Jajan kantin</td><td><span class="pill no">Keluar</span></td><td>− Rp15.000</td><td>Rp200.000</td></tr><tr><td>06.30</td><td>Isi saldo dari wali</td><td><span class="pill">Masuk</span></td><td>+ Rp100.000</td><td>Rp215.000</td></tr><tr><td>Kemarin</td><td>Jajan kantin</td><td><span class="pill no">Keluar</span></td><td>− Rp10.000</td><td>Rp115.000</td></tr></tbody></table></div></div>
-</section>
-<section class="page" id="syahriah">
- <div class="page-head"><div><div class="eyebrow">Administrasi pembayaran</div><h1 class="h1">Tagihan Syahriah</h1><div class="sub">Pantau tagihan bulanan dan status pembayaran wali santri.</div></div><button class="btn" onclick="toast('Pengiriman tagihan belum aktif karena belum ada backend.')">Kirim tagihan</button></div>
- <div class="stats"><div class="stat"><div class="stat-top">Nominal per santri</div><div class="stat-num">Rp350rb</div><div class="stat-note">Contoh periode Desember</div></div><div class="stat"><div class="stat-top">Lunas</div><div class="stat-num">274</div><div class="stat-note">85,6% dari total</div></div><div class="stat"><div class="stat-top">Belum lunas</div><div class="stat-num">46</div><div class="stat-note">Perlu konfirmasi</div></div><div class="stat"><div class="stat-top">Total tagihan</div><div class="stat-num">Rp112jt</div><div class="stat-note">320 santri · simulasi</div></div></div>
- <div class="panel"><div class="panel-head"><div><h3>Daftar tagihan · Desember</h3><div class="panel-desc">Contoh status pembayaran</div></div><select class="field"><option>Desember 2026</option><option>November 2026</option></select></div><div class="table-wrap"><table><thead><tr><th>Nama wali</th><th>Santri</th><th>Tagihan</th><th>Status</th><th>Aksi</th></tr></thead><tbody><tr><td>Wali Raka</td><td>Raka</td><td>Rp350.000</td><td><span class="pill">Lunas</span></td><td><button class="link" onclick="toast('Detail demo')">Detail</button></td></tr><tr><td>Wali Nisa</td><td>Nisa</td><td>Rp350.000</td><td><span class="pill wait">Terkirim</span></td><td><button class="link" onclick="toast('Detail demo')">Detail</button></td></tr><tr><td>Wali Dimas</td><td>Dimas</td><td>Rp350.000</td><td><span class="pill no">Belum lunas</span></td><td><button class="link" onclick="toast('Detail demo')">Detail</button></td></tr><tr><td>Wali Ayu</td><td>Ayu</td><td>Rp350.000</td><td><span class="pill wait">Terkirim</span></td><td><button class="link" onclick="toast('Detail demo')">Detail</button></td></tr></tbody></table></div></div>
-</section>
+
+
 <section class="page" id="sambang">
  <div class="page-head"><div><div class="eyebrow">Kunjungan wali</div><h1 class="h1">Jadwal Sambang</h1><div class="sub">Atur kapasitas kunjungan agar wali dapat memilih jadwal melalui tautan.</div></div><button class="btn" onclick="toast('Pengaturan jadwal belum tersimpan.')">＋ Atur jadwal</button></div>
  <div class="panel"><div class="panel-head"><div><h3>Ketersediaan jadwal</h3><div class="panel-desc">Contoh kapasitas kunjungan per hari dan jam</div></div><span class="pill dark">Minggu ini</span></div><div class="schedule"><div class="time">WAKTU</div><div><b>Sabtu</b></div><div><b>Ahad</b></div><div><b>Senin</b></div><div class="time">08.00</div><div class="slot full">PENUH</div><div class="slot full">PENUH</div><div class="slot free">ADA</div><div class="time">10.00</div><div class="slot full">PENUH</div><div class="slot selected">DIPILIH</div><div class="slot full">PENUH</div><div class="time">13.00</div><div class="slot free">ADA</div><div class="slot full">PENUH</div><div class="slot free">ADA</div></div><div style="display:flex;gap:15px;margin-top:17px;font-size:10px;color:var(--muted)"><span><b style="color:#b23b3b">●</b> Penuh</span><span><b style="color:#18804c">●</b> Tersedia</span><span><b style="color:var(--green)">●</b> Dipilih</span></div></div>
  <div class="panel"><div class="panel-head"><h3>Daftar kunjungan</h3><span class="pill">2 terjadwal</span></div><div class="table-wrap"><table><thead><tr><th>Wali</th><th>Santri</th><th>Jadwal</th><th>Status</th></tr></thead><tbody><tr><td>Bu Rina</td><td>Raka</td><td>Ahad · 10.00</td><td><span class="pill">Dikonfirmasi</span></td></tr><tr><td>Pak Hasan</td><td>Nisa</td><td>Senin · 13.00</td><td><span class="pill wait">Menunggu</span></td></tr></tbody></table></div></div>
 </section>
 <section class="page" id="berita"><div class="page-head"><div><h1 class="h1">Berita</h1><div class="sub">Pengumuman dan kegiatan pondok.</div></div><button class="btn" data-a="berita">＋ Tulis berita</button></div><div id="list-berita"></div></section><section class="page" id="profil"><div class="page-head"><div><h1 class="h1">Profil Pondok</h1><div class="sub">Pimpinan, pengurus, dan kontak pondok.</div></div><button class="btn" data-a="orang">＋ Tambah orang</button></div><h3>Pimpinan pondok</h3><div class="cards" id="pimpinan"></div><h3>Staf pengurus</h3><div class="cards" id="staf"></div><div class="panel" id="tentang"></div></section>
-</div></main></div>
+<section class="page" id="login"><h1 class="h1">Masuk administrator</h1><form class="panel form-grid" id="f-login"><div class="form-row full"><label>Username<input id="nama-user" required autocomplete="username" autocapitalize="none"></label></div><div class="form-row full"><label>Kata sandi<input type="password" id="sandi" required autocomplete="current-password"></label></div><button class="btn">Masuk</button></form></section><section class="page" id="atur"><h1 class="h1">Pengaturan</h1><div class="panel form-grid" style="margin-top:14px"><div class="form-row full"><label>Nama pondok pesantren<input id="s-nama"></label></div><div class="form-row full"><label>Tulisan kecil di bawah nama<input id="s-sub"></label></div><div class="form-row full"><label>Logo (gambar)<input type="file" id="s-logo" accept="image/*"></label></div><div class="form-row full"><label>Kata sandi baru (kosongkan jika tidak diganti, minimal 8 huruf)<input type="password" id="s-sandi" autocomplete="new-password"></label></div><button class="btn" id="s-simpan">Simpan pengaturan</button></div><div class="panel"><h3>Terbitkan ke pengunjung</h3><p class="teks">Unduh index.html berisi nama, logo, berita, dan profil terbaru, lalu unggah ke GitHub. Data santri, kabar, dan jadwal sambang ikut tampil ke publik (nomor WA tidak). Pakai data contoh dulu.</p><button class="btn" id="s-terbit">Unduh index.html</button> <button class="btn light" id="s-keluar">Keluar</button></div>
+</section></div></main></div>
 <div class="toast" id="toast" role="status"></div>
+<script type="application/json" id="konten">null</script>
 <script>
+const ASLI='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
 const labels={dashboard:'Dashboard',santri:'Data Santri',kabar:'Kabar Santri',uang:'Uang Saku',syahriah:'Tagihan Syahriah',sambang:'Jadwal Sambang'};
 const HARI=['Sabtu','Ahad','Senin'],JAM=['08.00','10.00','13.00'],SLOT=JAM.flatMap(j=>HARI.map(h=>h+' · '+j)),TARIF=350000,KEY='nt-portal-v3';
@@ -137,24 +133,15 @@ const pill=(t,k='')=>'<span class="pill '+k+'">'+esc(t)+'</span>';
 const angka=(page,v)=>$$('#'+page+' .stat').forEach((e,i)=>{$('.stat-num',e).textContent=v[i][0];$('.stat-note',e).textContent=v[i][1]});
 const aktif=(judul,isiTeks)=>'<div class="activity-item"><span class="dot"></span><div><b>'+esc(judul)+'</b><small>'+esc(isiTeks)+'</small></div></div>';
 function render(){
-const n=S.santri.length,st=s=>s.bayar[bulan]||'Belum lunas',lunas=S.santri.filter(s=>st(s)==='Lunas').length,pct=n?(lunas/n*100).toFixed(1).replace('.',',')+'%':'0%',kosong=SLOT.reduce((a,s)=>a+Math.max(0,S.cap[s]-isi(s)),0);
-angka('dashboard',[[n,'Tersimpan di HP ini'],[S.santri.filter(s=>s.kabar).length,'Santri dengan kabar'],[lunas,bulan],[kosong,'Slot masih kosong']]);
+const n=S.santri.length,kosong=SLOT.reduce((a,s)=>a+Math.max(0,S.cap[s]-isi(s)),0);
+angka('dashboard',[[n,'Santri terdaftar'],[S.santri.filter(s=>s.kabar).length,'Santri dengan kabar'],[kosong,'Slot masih kosong']]);
 const d=$('#dashboard'),act=$$('.activity',d);
 act[0].innerHTML=S.log.map(l=>aktif(...l)).join('')||'Belum ada aktivitas.';
 act[1].innerHTML=SLOT.filter(s=>isi(s)).map(s=>aktif(s,isi(s)+' kunjungan')).join('')||'Belum ada kunjungan.';
-const bar=$('.barline',d);bar.previousElementSibling.innerHTML='<b>'+lunas+' dari '+n+' santri</b><b>'+pct+'</b>';bar.firstElementChild.style.width=n?lunas/n*100+'%':'0';bar.nextElementSibling.textContent=(n-lunas)+' tagihan masih perlu ditindaklanjuti.';
 const q=$('#cari').value.toLowerCase(),k=$('#kelas').value,list=S.santri.filter(s=>(s.nama+' '+s.wali+' '+kode(s)).toLowerCase().includes(q)&&(k==='Semua kelas'||(/^(VII|VIII|IX)\b/.test(s.kelas)?'MTs':'MA')===k));
 tabel($('#santri-table'),['Santri','Kelas','Nama wali','Aksi'],list.map(s=>[esc(s.nama)+' ('+kode(s)+')',esc(s.kelas),esc(s.wali),tombol('edit',s.id,'Ubah')+tombol('hapus',s.id,'Hapus')]));
 tabel($('#kabar table'),['Santri','Kesehatan','Hafalan','Kegiatan','Wali','Aksi'],S.santri.filter(s=>s.kabar).map(s=>[esc(s.nama),pill(s.kabar[0],s.kabar[0]==='Sehat'?'':'wait'),esc(s.kabar[1]),esc(s.kabar[2]),esc(s.wali),tombol('wa',s.id,'Kirim WA')]));
 const sel=$('#kabar select');sel.innerHTML=S.santri.map(s=>'<option value="'+s.id+'">'+esc(s.nama)+'</option>').join('');
-const u=cari(uid)||S.santri[0],tx=u?S.trx.filter(t=>t.sid===u.id):[],hari=new Date().toLocaleDateString('id-ID');
-$('#siapa').innerHTML=sel.innerHTML;$('#siapa').value=u?u.id:'';
-angka('uang',[[rp(u?u.saldo:0),u?u.nama:'-'],[rp(tx.filter(t=>t.nom<0&&t.tgl===hari).reduce((a,t)=>a-t.nom,0)),'Hari ini'],[tx.length,'Tercatat'],[u?'Aktif':'-','Kartu simulasi']]);
-$('#uang h3').textContent='Riwayat transaksi'+(u?' '+u.nama:'');
-tabel($('#uang table'),['Tanggal','Keterangan','Nominal','Saldo'],tx.map(t=>[t.tgl,esc(t.ket),(t.nom<0?'− ':'+ ')+rp(Math.abs(t.nom)),rp(t.saldo)]));
-angka('syahriah',[[rp(TARIF),bulan],[lunas,pct+' dari total'],[n-lunas,'Perlu konfirmasi'],[rp(n*TARIF),n+' santri']]);
-$('#syahriah h3').textContent='Daftar tagihan · '+bulan;
-tabel($('#syahriah table'),['Nama wali','Santri','Status','Aksi'],S.santri.map(s=>[esc(s.wali),esc(s.nama),pill(st(s),st(s)==='Lunas'?'':st(s)==='Terkirim'?'wait':'no'),tombol('bayar',s.id,st(s)==='Lunas'?'Batalkan lunas':'Tandai lunas')]));
 $('.schedule').innerHTML='<div class="time">Waktu</div>'+HARI.map(h=>'<div><b>'+h+'</b></div>').join('')+JAM.map(j=>'<div class="time">'+j+'</div>'+HARI.map(h=>{const s=h+' · '+j,x=S.cap[s]-isi(s);return'<button class="slot '+(x>0?'free':'full')+'" data-a="slot" data-id="'+s+'">'+(x>0?'Sisa '+x:'Penuh')+'</button>'}).join('')).join('');
 const vp=$$('#sambang .panel')[1];$('.pill',vp).textContent=S.visits.length+' terjadwal';
 tabel($('table',vp),['Wali','Santri','Jadwal','Status','Aksi'],S.visits.map((v,i)=>{const s=cari(v.sid);return[esc(s.wali),esc(s.nama),v.slot,pill(v.ok?'Dikonfirmasi':'Menunggu',v.ok?'':'wait'),(v.ok?'':tombol('ok',i,'Konfirmasi'))+tombol('batal',i,'Batalkan')]}))}
@@ -163,7 +150,6 @@ const A={
 edit:id=>editSantri(cari(id)),
 hapus:id=>{const s=cari(id);form('Hapus '+esc(s.nama)+'?',[['y','Yakin hapus?','Tidak',['Tidak','Ya, hapus']]],d=>{if(d.y==='Tidak')return;S.santri=S.santri.filter(x=>x!==s);S.trx=S.trx.filter(t=>t.sid!==s.id);S.visits=S.visits.filter(v=>v.sid!==s.id);catat('Santri dihapus',s.nama);simpan('Santri dihapus.')})},
 wa:id=>{const s=cari(id),[a,b,c]=s.kabar;window.open('https://wa.me/'+(s.hp&&s.hp.length>5?s.hp.replace(/\D/g,'').replace(/^0/,'62'):'')+'?text='+encodeURIComponent('Kabar '+s.nama+': kesehatan '+a+', hafalan '+b+', kegiatan '+c+'.'),'_blank')},
-bayar:id=>{const s=cari(id),l=s.bayar[bulan]==='Lunas';s.bayar[bulan]=l?'Belum lunas':'Lunas';catat(l?'Status lunas dibatalkan':'Syahriah lunas',s.nama+' · '+bulan);simpan('Status diperbarui.')},
 slot:slot=>{if(isi(slot)>=S.cap[slot])return toast('Jadwal ini sudah penuh.');if(ada())form('Kunjungan '+slot,[['sid','Santri','',pilih()]],d=>{if(S.visits.some(v=>v.sid==d.sid&&v.slot===slot))return toast('Santri ini sudah terdaftar di jadwal itu.');S.visits.push({sid:+d.sid,slot,ok:false});catat('Jadwal sambang dipilih',slot+' · '+cari(d.sid).nama);simpan('Kunjungan ditambahkan.')})},
 ok:i=>{S.visits[i].ok=true;simpan('Kunjungan dikonfirmasi.')},
 batal:i=>{S.visits.splice(i,1);simpan('Kunjungan dibatalkan.')}};
@@ -171,20 +157,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)
 const klik=(p,f)=>{const b=$('#'+p+' .page-head .btn');b.removeAttribute('onclick');b.onclick=f};
 klik('santri',()=>editSantri());
 klik('kabar',()=>$$('#kabar .panel')[1].scrollIntoView({behavior:'smooth'}));
-const kp=$$('#kabar .panel')[1];$('h3',kp).textContent='Formulir kabar santri';$('.pill',kp).remove();
+const kp=$$('#kabar .panel')[1];kp.id='f-kabar';$('h3',kp).textContent='Formulir kabar santri';$('.pill',kp).remove();
 const kb=$('.btn',kp);kb.removeAttribute('onclick');kb.textContent='Simpan kabar';
 kb.onclick=()=>{if(!ada())return;const s=cari($('select',kp).value),v=[$$('select',kp)[1].value,...$$('input',kp).map(i=>i.value.trim())];if(!v[1]||!v[2])return toast('Isi hafalan dan kegiatan.');s.kabar=v;catat('Kabar '+s.nama+' diperbarui',v.join(' · '));simpan('Kabar tersimpan.')};
-$('#uang .page-head').insertAdjacentHTML('afterend','<div class="filters"><select class="field" id="siapa" aria-label="Pilih santri"></select></div>');
-$('#siapa').onchange=e=>{uid=+e.target.value;render()};
-klik('uang',()=>{if(!ada())return;const s=cari(uid)||S.santri[0];form('Transaksi '+esc(s.nama),[['jenis','Jenis','Jajan',['Jajan','Isi saldo']],['nom','Nominal (Rp)',0],['ket','Keterangan','Kantin']],d=>{const n=Math.round(+d.nom)*(d.jenis==='Jajan'?-1:1);if(!n)return toast('Nominal harus lebih dari 0.');if(s.saldo+n<0)return toast('Saldo tidak cukup.');s.saldo+=n;S.trx.unshift({sid:s.id,tgl:new Date().toLocaleDateString('id-ID'),ket:d.ket,nom:n,saldo:s.saldo});catat('Transaksi uang saku',s.nama+' · '+rp(n));simpan('Transaksi tersimpan.')})});
-klik('syahriah',()=>{let n=0;S.santri.forEach(s=>{if((s.bayar[bulan]||'Belum lunas')==='Belum lunas'){s.bayar[bulan]='Terkirim';n++}});catat('Tagihan ditandai terkirim',n+' santri · '+bulan);simpan(n+' tagihan ditandai terkirim (belum ada pesan yang dikirim).')});
-const bs=$('#syahriah select');bs.onchange=()=>{bulan=bs.value;render()};
 klik('sambang',()=>form('Atur kapasitas',[['s','Jadwal',SLOT[0],SLOT],['c','Jumlah kunjungan maksimal',2]],d=>{S.cap[d.s]=Math.max(0,Math.floor(+d.c));simpan('Kapasitas disimpan.')}));
 $('#cari').removeAttribute('oninput');$('#cari').oninput=render;$('#kelas').onchange=render;
 $('.side-bottom').textContent='Data tersimpan di perangkat ini';
 $('#dashboard').insertAdjacentHTML('beforeend','<button class="link" id="reset">Kembalikan data contoh</button>');
 $('#reset').onclick=()=>form('Reset data?',[['y','Semua perubahan akan hilang','Tidak',['Tidak','Ya, reset']]],d=>{if(d.y!=='Tidak'){S=awal();simpan('Data contoh dikembalikan.')}});
-function showPage(id){if(!labels[id])id='dashboard';if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);$$('.page').forEach(p=>p.classList.toggle('show',p.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('#crumb').textContent=labels[id];scrollTo(0,0)}
+function showPage(id){if(!labels[id])id='dashboard';if(location.hash.slice(1)!==id)try{history.replaceState(null,'','#'+id);}catch(e){}$$('.page').forEach(p=>p.classList.toggle('show',p.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('#crumb').textContent=labels[id];scrollTo(0,0)}
 
 Object.assign(labels,{berita:'Berita',profil:'Profil Pondok'});
 const ikon=d=>'<span class="ico"><svg viewBox="0 0 24 24"><path d="'+d+'"/></svg></span>';
@@ -204,9 +185,42 @@ A.orang=i=>{const o=S.orang[i];form(o?'Ubah data':'Tambah orang',[['jenis','Bagi
 A.info=()=>form('Informasi pondok',[['tentang','Tentang pondok',S.info.tentang],['alamat','Alamat',S.info.alamat],['kontak','Kontak',S.info.kontak]],d=>{S.info=d;simpan('Informasi tersimpan.')});
 A.buang=i=>yakin('Hapus berita?',()=>S.berita.splice(i,1));
 A.keluar=i=>yakin('Hapus orang ini?',()=>S.orang.splice(i,1));
+
+Object.assign(labels,{login:'Masuk',atur:'Pengaturan'});
+const TERBIT=JSON.parse($('#konten').textContent),KUNCI=['nama','sub','logo','akun','berita','orang','info','ver','santri','visits','cap','log','no'];
+const BAWAAN={nama:'Nurut Tauhid',sub:'Portal Pesantren',logo:'',akun:'abff03d642a09da45db8c9a7c43ca77e6dbf776e67330679b2303ae87d265fd5',ver:0};
+let admin=false;try{admin=sessionStorage.getItem('nt-admin')==='1'}catch(e){}
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const tombolNav=(id,d,t)=>'<button data-page="'+id+'">'+ikon(d)+'<span data-full="'+t+'" data-short="'+t+'">'+t+'</span></button>';
+$('#nav').insertAdjacentHTML('beforeend','<div class="nav-group">'+tombolNav('login','M6 11h12v10H6zM8 11V7a4 4 0 018 0v4','Masuk')+tombolNav('atur','M4 7h16M4 17h16M9 4v6M15 14v6','Atur')+'</div>');
+const isiSitus=render;
+render=function(){
+if(TERBIT&&TERBIT.ver>(S.ver||0))Object.assign(S,TERBIT);
+for(const k in BAWAAN)if(S[k]===undefined)S[k]=BAWAAN[k];
+const draf={};KUNCI.forEach(k=>draf[k]=S[k]);
+if(!admin){const c=awal();Object.assign(S,{berita:undefined,orang:undefined,info:undefined,santri:c.santri,visits:c.visits,cap:c.cap,log:[],no:c.no},BAWAAN,TERBIT||{})}
+isiSitus();
+const logo=$('.brand-mark');logo.innerHTML=S.logo?'<img src="'+esc(S.logo)+'" alt="Logo" style="width:100%;height:100%;object-fit:contain">':esc(S.nama.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase());
+$('.brand strong').textContent=S.nama.toUpperCase();$('.brand small').textContent=S.sub.toUpperCase();document.title=S.nama+' · '+S.sub;
+$('#dashboard .sub').textContent='Pantau aktivitas dan administrasi '+S.nama+'.';
+$('#s-nama').value=S.nama;$('#s-sub').value=S.sub;
+if(!admin)Object.assign(S,draf);
+document.body.classList.toggle('admin',admin);$('.profile').style.display=admin?'':'none';
+$('.side-bottom').textContent=admin?'Mode admin · data di perangkat ini':'';
+};
+const bukaHalaman=showPage;
+showPage=function(id){if(!admin&&(id==='atur'||!labels[id]))id='dashboard';if(admin&&(id==='login'||!labels[id]))id='dashboard';bukaHalaman(id)};
+for(const k in A){const f=A[k];A[k]=x=>admin&&f(x)}
+const setAdmin=v=>{admin=v;try{sessionStorage.setItem('nt-admin',v?'1':'')}catch(e){}render();showPage('dashboard')};
+$('#f-login').onsubmit=async e=>{e.preventDefault();const benar=(TERBIT&&TERBIT.ver>(S.ver||0)?TERBIT:S).akun||BAWAAN.akun;if(await sha('ikhsan:'+$('#sandi').value)!==benar||$('#nama-user').value.trim().toLowerCase()!=='ikhsan')return toast('Username atau kata sandi salah.');$('#sandi').value='';setAdmin(true)};
+$('#s-keluar').onclick=()=>setAdmin(false);
+$('#s-logo').onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),r=Math.min(1,192/Math.max(img.width,img.height));c.width=img.width*r;c.height=img.height*r;c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.logo=c.toDataURL('image/png');URL.revokeObjectURL(img.src);simpan('Logo tersimpan.')};img.onerror=()=>toast('File gambar tidak bisa dibaca.');img.src=URL.createObjectURL(file)};
+$('#s-simpan').onclick=async()=>{const n=$('#s-nama').value.trim(),sub=$('#s-sub').value.trim(),baru=$('#s-sandi').value;if(!n)return toast('Nama pondok wajib diisi.');if(baru&&baru.length<8)return toast('Kata sandi minimal 8 huruf.');S.nama=n;S.sub=sub;if(baru)S.akun=await sha('ikhsan:'+baru);$('#s-sandi').value='';simpan('Pengaturan tersimpan.')};
+$('#s-terbit').onclick=()=>{S.ver=Date.now();simpan();const data={};KUNCI.forEach(k=>data[k]=S[k]);data.santri=S.santri.map(({hp,saldo,bayar,...x})=>x);const json=JSON.stringify(data).replace(/</g,'\\u003c');const html=ASLI.replace(/(<script type="application\/json" id="konten">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);const u=URL.createObjectURL(new Blob([html],{type:'text/html'})),a=document.createElement('a');a.href=u;a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('File diunduh. Unggah ke GitHub.')};
 $$('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 const mq=matchMedia('(max-width:560px)'),names=()=>$$('[data-short]').forEach(e=>e.textContent=mq.matches?e.dataset.short:e.dataset.full);mq.addEventListener('change',names);names();
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
+{const d=$('#dashboard'),st=$$('.stat',d)[2];st&&st.remove();const b=$('.barline',d);b&&b.closest('.panel').remove();$$('.notice',d).forEach(x=>/tagihan/i.test(x.textContent)&&x.remove())}
 render();showPage(location.hash.slice(1));
 </script>
 </body></html>
