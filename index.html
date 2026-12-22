@@ -48,19 +48,18 @@ textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);borde
 .nav [data-page=atur]{display:none}body.admin .nav [data-page=atur]{display:flex}body.admin .nav [data-page=login]{display:none}body:not(.admin) :is([data-a]:not(.slot),.page-head .btn,[data-label=Aksi],#kabar th:nth-child(6),#santri th:nth-child(4),#sambang th:nth-child(5),#reset,#f-kabar){display:none!important}body:not(.admin) .slot{pointer-events:none}#f-login{max-width:360px;margin-top:14px}
 .nav [data-page=login]{display:none!important}body.admin #btn-masuk{display:none}.profile{cursor:pointer}
 dialog{max-height:88vh;overflow:auto}.foto{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:10px;margin-bottom:10px}.cards .foto{height:130px}.hero{background:#083b2b;color:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px}.hero .foto{border-radius:0;margin:0}.hero>div{padding:22px}.hero h1{margin:0 0 14px;font-size:26px;line-height:1.25}#beranda .panel{margin-bottom:12px}#beranda a.btn{display:inline-block;text-decoration:none}
-/* Warna dari logo */
-:root{--green:#146c32;--deep:#0b4a22;--lime:#f2c14e;--bg:#fbf8f1;--line:#ede5d3;--merah:#9e2a14;--emas:#f2c14e}
-.sidebar{background:linear-gradient(170deg,#7a1b0d,#9e2a14 30%,#14602d 75%,#0b4a22);border-right:3px solid var(--emas)}
-.brand-mark{background:transparent!important}.brand small,.nav-label,.side-bottom{color:#f8e3b0}.nav button{color:#fff}
-.nav button:hover,.nav button.active{background:#ffffff26;color:#ffe29a}
-.topbar{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#9e2a14,#f2c14e,#146c32) 1}
-.btn{background:linear-gradient(135deg,#1c8a42,#0b4a22)}.btn:hover{background:linear-gradient(135deg,#b23a1c,#7a1b0d)}
-.btn.light{background:#fff3d6;color:var(--merah)}.link{color:var(--merah)}.avatar{background:#ffe9ad;color:var(--merah)}
-.panel{border-top:3px solid var(--emas)}.h1{color:var(--deep)}.stat-icon{background:#fff3d6;color:var(--merah)}
-.hero{background:radial-gradient(circle at 50% 20%,#2a9a4d,#0f5a2a 55%,#7a1b0d);text-align:center;border:3px solid var(--emas)}
-.lambang{width:150px;height:150px;max-width:60%;object-fit:contain}.hero h1{color:#fff}.hero p{margin:6px 0 14px;color:#ffe29a}.hero p[lang=ar]{font-size:22px}
-@media(max-width:900px){.sidebar{border-right:0}}
-@media(max-width:560px){.sidebar{background:linear-gradient(90deg,#8a2211,#14602d 60%,#0b4a22);border-top:3px solid var(--emas)}}
+/* Warna merah ke oranye */
+:root{--green:#8b1018;--deep:#6d0c12;--lime:#ffd9a0;--bg:#fff;--ink:#202020;--line:#ececec;--g:linear-gradient(135deg,#8b1018 0%,#a92b16 50%,#c45b12 100%)}
+.sidebar{background:linear-gradient(180deg,#8b1018 0%,#a92b16 65%,#c45b12 100%)}
+.brand-mark{background:transparent!important}.brand small,.nav-label,.side-bottom,.nav button{color:#fff}
+.nav button:hover,.nav button.active{background:#0003;color:#fff}
+.topbar{border-bottom:3px solid transparent;border-image:var(--g) 1}
+.btn{background:linear-gradient(135deg,#8b1018,#a92b16)}.btn:hover{background:#6d0c12}
+.btn.light{background:#fff0e3;color:#8b1018}.link{color:#8b1018}.avatar{background:#fff0e3;color:#8b1018}
+.panel{border-top:3px solid #a92b16}.h1{color:var(--ink)}.stat-icon,.mini-avatar{background:#fff0e3;color:#8b1018}
+.hero{background:var(--g);text-align:center}.lambang{width:150px;height:150px;max-width:60%;object-fit:contain}
+.hero h1{color:#fff}.hero p{margin:6px 0 14px;color:#fff}.hero p[lang=ar]{font-size:22px}
+@media(max-width:560px){.sidebar{background:linear-gradient(90deg,#8b1018,#a92b16 60%,#c45b12)}}
 </style>
 </head>
 <body>
@@ -254,6 +253,7 @@ $$('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 const mq=matchMedia('(max-width:560px)'),names=()=>$$('[data-short]').forEach(e=>e.textContent=mq.matches?e.dataset.short:e.dataset.full);mq.addEventListener('change',names);names();
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
 {const d=$('#dashboard'),st=$$('.stat',d)[2];st&&st.remove();const b=$('.barline',d);b&&b.closest('.panel').remove();$$('.notice',d).forEach(x=>/tagihan/i.test(x.textContent)&&x.remove())}
+addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),50));
 render();showPage(location.hash.slice(1));
 </script>
 </body></html>
