@@ -42,6 +42,8 @@ th,.nav-label{text-transform:none;letter-spacing:0;font-size:11px}
 }
 dialog{border:0;border-radius:14px;padding:20px;width:min(360px,92vw)}dialog::backdrop{background:#0007}.link{padding:6px 8px}.table-wrap td>span{min-width:0}
 @media(max-width:560px){.sidebar{position:fixed;top:auto;bottom:0}}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}.teks{font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin:10px 0 22px}.cards .panel{margin:0}.cards h3{margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:560px){.nav{display:flex;overflow-x:auto}.nav button{flex:0 0 68px}}
 </style>
 </head>
 <body>
@@ -108,6 +110,7 @@ dialog{border:0;border-radius:14px;padding:20px;width:min(360px,92vw)}dialog::ba
  <div class="panel"><div class="panel-head"><div><h3>Ketersediaan jadwal</h3><div class="panel-desc">Contoh kapasitas kunjungan per hari dan jam</div></div><span class="pill dark">Minggu ini</span></div><div class="schedule"><div class="time">WAKTU</div><div><b>Sabtu</b></div><div><b>Ahad</b></div><div><b>Senin</b></div><div class="time">08.00</div><div class="slot full">PENUH</div><div class="slot full">PENUH</div><div class="slot free">ADA</div><div class="time">10.00</div><div class="slot full">PENUH</div><div class="slot selected">DIPILIH</div><div class="slot full">PENUH</div><div class="time">13.00</div><div class="slot free">ADA</div><div class="slot full">PENUH</div><div class="slot free">ADA</div></div><div style="display:flex;gap:15px;margin-top:17px;font-size:10px;color:var(--muted)"><span><b style="color:#b23b3b">●</b> Penuh</span><span><b style="color:#18804c">●</b> Tersedia</span><span><b style="color:var(--green)">●</b> Dipilih</span></div></div>
  <div class="panel"><div class="panel-head"><h3>Daftar kunjungan</h3><span class="pill">2 terjadwal</span></div><div class="table-wrap"><table><thead><tr><th>Wali</th><th>Santri</th><th>Jadwal</th><th>Status</th></tr></thead><tbody><tr><td>Bu Rina</td><td>Raka</td><td>Ahad · 10.00</td><td><span class="pill">Dikonfirmasi</span></td></tr><tr><td>Pak Hasan</td><td>Nisa</td><td>Senin · 13.00</td><td><span class="pill wait">Menunggu</span></td></tr></tbody></table></div></div>
 </section>
+<section class="page" id="berita"><div class="page-head"><div><h1 class="h1">Berita</h1><div class="sub">Pengumuman dan kegiatan pondok.</div></div><button class="btn" data-a="berita">＋ Tulis berita</button></div><div id="list-berita"></div></section><section class="page" id="profil"><div class="page-head"><div><h1 class="h1">Profil Pondok</h1><div class="sub">Pimpinan, pengurus, dan kontak pondok.</div></div><button class="btn" data-a="orang">＋ Tambah orang</button></div><h3>Pimpinan pondok</h3><div class="cards" id="pimpinan"></div><h3>Staf pengurus</h3><div class="cards" id="staf"></div><div class="panel" id="tentang"></div></section>
 </div></main></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -124,7 +127,7 @@ const cari=id=>S.santri.find(s=>s.id==id),kode=s=>'NT-'+String(s.id).padStart(3,
 function simpan(msg){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){msg='Gagal menyimpan di HP ini'}render();if(msg)toast(msg)}
 const catat=(a,b)=>{S.log.unshift([a,b]);S.log.length=Math.min(S.log.length,5)};
 const dlg=document.createElement('dialog');document.body.append(dlg);
-function form(judul,fields,cb){dlg.innerHTML='<form method="dialog" class="form-grid"><h3 class="form-row full">'+judul+'</h3>'+fields.map(([n,l,v,o])=>'<div class="form-row full"><label>'+l+(o?'<select name="'+n+'">'+o.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return'<option value="'+esc(a)+'"'+(a==v?' selected':'')+'>'+esc(b)+'</option>'}).join('')+'</select>':'<input name="'+n+'" value="'+esc(v??'')+'" required '+(typeof v==='number'?'type="number" min="0"':'')+'>')+'</label></div>').join('')+'<button class="btn light" value="x" formnovalidate>Batal</button><button class="btn" value="ok">Simpan</button></form>';
+function form(judul,fields,cb){dlg.innerHTML='<form method="dialog" class="form-grid"><h3 class="form-row full">'+judul+'</h3>'+fields.map(([n,l,v,o])=>'<div class="form-row full"><label>'+l+(o?'<select name="'+n+'">'+o.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return'<option value="'+esc(a)+'"'+(a==v?' selected':'')+'>'+esc(b)+'</option>'}).join('')+'</select>':(n==='isi'||n==='tentang')?'<textarea name="'+n+'" rows="5" required>'+esc(v??'')+'</textarea>':'<input name="'+n+'" value="'+esc(v??'')+'" required '+(typeof v==='number'?'type="number" min="0"':'')+'>')+'</label></div>').join('')+'<button class="btn light" value="x" formnovalidate>Batal</button><button class="btn" value="ok">Simpan</button></form>';
 dlg.returnValue='';dlg.onclose=()=>{if(dlg.returnValue==='ok'){const d=Object.fromEntries(new FormData($('form',dlg)));Object.keys(d).forEach(k=>d[k]=d[k].trim());cb(d)}};dlg.showModal()}
 const pilih=()=>S.santri.map(s=>[s.id,s.nama]);
 const ada=()=>S.santri.length||(toast('Tambah santri dulu.'),false);
@@ -182,6 +185,25 @@ $('.side-bottom').textContent='Data tersimpan di perangkat ini';
 $('#dashboard').insertAdjacentHTML('beforeend','<button class="link" id="reset">Kembalikan data contoh</button>');
 $('#reset').onclick=()=>form('Reset data?',[['y','Semua perubahan akan hilang','Tidak',['Tidak','Ya, reset']]],d=>{if(d.y!=='Tidak'){S=awal();simpan('Data contoh dikembalikan.')}});
 function showPage(id){if(!labels[id])id='dashboard';if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);$$('.page').forEach(p=>p.classList.toggle('show',p.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('#crumb').textContent=labels[id];scrollTo(0,0)}
+
+Object.assign(labels,{berita:'Berita',profil:'Profil Pondok'});
+const ikon=d=>'<span class="ico"><svg viewBox="0 0 24 24"><path d="'+d+'"/></svg></span>';
+$('#nav').insertAdjacentHTML('beforeend','<div class="nav-group"><div class="nav-label">Pondok</div><button data-page="berita">'+ikon('M4 5h16v14H4zM8 9h8M8 13h8M8 16h5')+'<span data-full="Berita" data-short="Berita">Berita</span></button><button data-page="profil">'+ikon('M3 21h18M5 21V9l7-6 7 6v12M10 21v-6h4v6')+'<span data-full="Profil Pondok" data-short="Profil">Profil Pondok</span></button></div>');
+const dasar=render;
+render=function(){dasar();
+S.berita=S.berita||[];
+S.orang=S.orang||[['Pimpinan','Pengasuh'],['Staf','Ketua pengurus'],['Staf','Sekretaris'],['Staf','Bendahara'],['Staf','Keamanan'],['Staf','Pendidikan']].map(([jenis,jabatan])=>({jenis,jabatan,nama:'Belum diisi'}));
+S.info=S.info||{tentang:'Belum diisi',alamat:'Belum diisi',kontak:'Belum diisi'};
+$('#list-berita').innerHTML=S.berita.map((b,i)=>'<article class="panel"><h3>'+esc(b.judul)+'</h3><div class="panel-desc">'+esc(b.tgl)+'</div><p class="teks">'+esc(b.isi)+'</p>'+tombol('berita',i,'Ubah')+tombol('buang',i,'Hapus')+'</article>').join('')||'<div class="panel empty">Belum ada berita. Ketuk Tulis berita untuk membuat yang pertama.</div>';
+for(const [el,j] of [['#pimpinan','Pimpinan'],['#staf','Staf']])$(el).innerHTML=S.orang.map((o,i)=>o.jenis!==j?'':'<div class="panel"><div class="mini-avatar">'+esc(o.nama==='Belum diisi'?'?':o.nama.slice(0,2).toUpperCase())+'</div><h3>'+esc(o.nama)+'</h3><div class="panel-desc">'+esc(o.jabatan)+'</div>'+tombol('orang',i,'Ubah')+tombol('keluar',i,'Hapus')+'</div>').join('')||'<div class="empty">Belum ada data.</div>';
+$('#tentang').innerHTML=[['Tentang pondok','tentang'],['Alamat','alamat'],['Kontak','kontak']].map(([t,k])=>'<h3>'+t+'</h3><p class="teks">'+esc(S.info[k])+'</p>').join('')+tombol('info',0,'Ubah informasi');
+};
+const yakin=(judul,f)=>form(judul,[['y','Yakin hapus?','Tidak',['Tidak','Ya, hapus']]],d=>{if(d.y!=='Tidak'){f();simpan('Sudah dihapus.')}});
+A.berita=i=>{const b=S.berita[i];form(b?'Ubah berita':'Tulis berita',[['judul','Judul',b?.judul],['isi','Isi berita',b?.isi]],d=>{if(!d.judul||!d.isi)return toast('Judul dan isi wajib diisi.');if(b)Object.assign(b,d);else S.berita.unshift({...d,tgl:new Date().toLocaleDateString('id-ID',{dateStyle:'long'})});simpan('Berita tersimpan.')})};
+A.orang=i=>{const o=S.orang[i];form(o?'Ubah data':'Tambah orang',[['jenis','Bagian',o?.jenis||'Staf',['Pimpinan','Staf']],['nama','Nama',o?.nama],['jabatan','Jabatan',o?.jabatan]],d=>{if(!d.nama||!d.jabatan)return toast('Nama dan jabatan wajib diisi.');o?Object.assign(o,d):S.orang.push(d);simpan('Data tersimpan.')})};
+A.info=()=>form('Informasi pondok',[['tentang','Tentang pondok',S.info.tentang],['alamat','Alamat',S.info.alamat],['kontak','Kontak',S.info.kontak]],d=>{S.info=d;simpan('Informasi tersimpan.')});
+A.buang=i=>yakin('Hapus berita?',()=>S.berita.splice(i,1));
+A.keluar=i=>yakin('Hapus orang ini?',()=>S.orang.splice(i,1));
 $$('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 const mq=matchMedia('(max-width:560px)'),names=()=>$$('[data-short]').forEach(e=>e.textContent=mq.matches?e.dataset.short:e.dataset.full);mq.addEventListener('change',names);names();
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
