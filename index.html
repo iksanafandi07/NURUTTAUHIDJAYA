@@ -40,6 +40,8 @@ th,.nav-label{text-transform:none;letter-spacing:0;font-size:11px}
 .table-wrap td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border:0;white-space:normal;text-align:right}
 .table-wrap td::before{content:attr(data-label);color:var(--muted);text-align:left}
 }
+dialog{border:0;border-radius:14px;padding:20px;width:min(360px,92vw)}dialog::backdrop{background:#0007}.link{padding:6px 8px}.table-wrap td>span{min-width:0}
+@media(max-width:560px){.sidebar{position:fixed;top:auto;bottom:0}}
 </style>
 </head>
 <body>
@@ -109,19 +111,80 @@ th,.nav-label{text-transform:none;letter-spacing:0;font-size:11px}
 </div></main></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
 const labels={dashboard:'Dashboard',santri:'Data Santri',kabar:'Kabar Santri',uang:'Uang Saku',syahriah:'Tagihan Syahriah',sambang:'Jadwal Sambang'};
-function showPage(id){if(!labels[id])id='dashboard';if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||'Dashboard';window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function filterRows(input,tableId){const q=input.value.toLowerCase();document.querySelectorAll('#'+tableId+' tbody tr').forEach(row=>row.style.display=row.innerText.toLowerCase().includes(q)?'':'none');}
-
-const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2800)};
-document.querySelectorAll('table').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{c.dataset.label=h[i];if(c.children.length!==1)c.innerHTML='<span>'+c.innerHTML+'</span>'}))});
-const mq=matchMedia('(max-width:560px)'),names=()=>document.querySelectorAll('[data-short]').forEach(e=>e.textContent=mq.matches?e.dataset.short:e.dataset.full);mq.addEventListener('change',names);names();
-const cari=document.getElementById('cari'),kelas=document.getElementById('kelas');
-function saring(){let n=0;const q=cari.value.toLowerCase(),k=kelas.value;document.querySelectorAll('#santri-table tbody tr').forEach(r=>{const c=r.cells[1].textContent.trim().split(' ')[0],j=['VII','VIII','IX'].includes(c)?'MTs':'MA';const ok=r.textContent.toLowerCase().includes(q)&&(k==='Semua kelas'||k===j);r.style.display=ok?'':'none';n+=ok});document.getElementById('kosong').hidden=n>0}
-cari.addEventListener('input',saring);kelas.addEventListener('change',saring);
-document.querySelectorAll('.slot').forEach(d=>{const b=document.createElement('button');b.className=d.className;b.textContent=d.textContent;d.replaceWith(b);b.onclick=()=>{if(b.classList.contains('full'))return toast('Jadwal ini sudah penuh.');const old=document.querySelector('.slot.selected');if(old&&old!==b){old.className='slot free';old.textContent='ADA'}b.className='slot selected';b.textContent='DIPILIH';toast('Jadwal dipilih (demo, belum tersimpan).')}});
-addEventListener('hashchange',()=>showPage(location.hash.slice(1)||'dashboard'));
-if(labels[location.hash.slice(1)])showPage(location.hash.slice(1));
+const HARI=['Sabtu','Ahad','Senin'],JAM=['08.00','10.00','13.00'],SLOT=JAM.flatMap(j=>HARI.map(h=>h+' · '+j)),TARIF=350000,KEY='nt-portal-v3';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),rp=n=>'Rp'+n.toLocaleString('id-ID');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2800)};
+function awal(){const m=(id,nama,kelas,wali,saldo,kabar,b)=>({id,nama,kelas,wali,saldo,kabar,bayar:{'Desember 2026':b}});
+return{no:5,santri:[m(1,'Raka','VII A','Bu Rina',200000,['Sehat','Juz 29','Futsal'],'Lunas'),m(2,'Nisa','VIII B','Pak Hasan',100000,['Sehat','Juz 1','Setoran'],'Terkirim'),m(3,'Dimas','IX A','Bu Sari',50000,['Perlu cek','Juz 30','Belajar'],'Belum lunas'),m(4,'Ayu','VII B','Pak Arif',75000,null,'Terkirim')],trx:[],cap:Object.fromEntries(SLOT.map(s=>[s,2])),visits:[{sid:1,slot:'Ahad · 10.00',ok:true},{sid:2,slot:'Senin · 13.00',ok:false}],log:[]}}
+let S,uid=1,bulan='Desember 2026';
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=S||awal();
+const cari=id=>S.santri.find(s=>s.id==id),kode=s=>'NT-'+String(s.id).padStart(3,'0'),isi=s=>S.visits.filter(v=>v.slot===s).length;
+function simpan(msg){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){msg='Gagal menyimpan di HP ini'}render();if(msg)toast(msg)}
+const catat=(a,b)=>{S.log.unshift([a,b]);S.log.length=Math.min(S.log.length,5)};
+const dlg=document.createElement('dialog');document.body.append(dlg);
+function form(judul,fields,cb){dlg.innerHTML='<form method="dialog" class="form-grid"><h3 class="form-row full">'+judul+'</h3>'+fields.map(([n,l,v,o])=>'<div class="form-row full"><label>'+l+(o?'<select name="'+n+'">'+o.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return'<option value="'+esc(a)+'"'+(a==v?' selected':'')+'>'+esc(b)+'</option>'}).join('')+'</select>':'<input name="'+n+'" value="'+esc(v??'')+'" required '+(typeof v==='number'?'type="number" min="0"':'')+'>')+'</label></div>').join('')+'<button class="btn light" value="x" formnovalidate>Batal</button><button class="btn" value="ok">Simpan</button></form>';
+dlg.returnValue='';dlg.onclose=()=>{if(dlg.returnValue==='ok'){const d=Object.fromEntries(new FormData($('form',dlg)));Object.keys(d).forEach(k=>d[k]=d[k].trim());cb(d)}};dlg.showModal()}
+const pilih=()=>S.santri.map(s=>[s.id,s.nama]);
+const ada=()=>S.santri.length||(toast('Tambah santri dulu.'),false);
+const tombol=(a,id,t)=>'<button class="link" data-a="'+a+'" data-id="'+id+'">'+t+'</button>';
+function tabel(el,head,rows){el.innerHTML='<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+head[i]+'"><span>'+c+'</span></td>').join('')+'</tr>').join(''):'<tr><td data-label=""><span>Belum ada data.</span></td></tr>')+'</tbody>'}
+const pill=(t,k='')=>'<span class="pill '+k+'">'+esc(t)+'</span>';
+const angka=(page,v)=>$$('#'+page+' .stat').forEach((e,i)=>{$('.stat-num',e).textContent=v[i][0];$('.stat-note',e).textContent=v[i][1]});
+const aktif=(judul,isiTeks)=>'<div class="activity-item"><span class="dot"></span><div><b>'+esc(judul)+'</b><small>'+esc(isiTeks)+'</small></div></div>';
+function render(){
+const n=S.santri.length,st=s=>s.bayar[bulan]||'Belum lunas',lunas=S.santri.filter(s=>st(s)==='Lunas').length,pct=n?(lunas/n*100).toFixed(1).replace('.',',')+'%':'0%',kosong=SLOT.reduce((a,s)=>a+Math.max(0,S.cap[s]-isi(s)),0);
+angka('dashboard',[[n,'Tersimpan di HP ini'],[S.santri.filter(s=>s.kabar).length,'Santri dengan kabar'],[lunas,bulan],[kosong,'Slot masih kosong']]);
+const d=$('#dashboard'),act=$$('.activity',d);
+act[0].innerHTML=S.log.map(l=>aktif(...l)).join('')||'Belum ada aktivitas.';
+act[1].innerHTML=SLOT.filter(s=>isi(s)).map(s=>aktif(s,isi(s)+' kunjungan')).join('')||'Belum ada kunjungan.';
+const bar=$('.barline',d);bar.previousElementSibling.innerHTML='<b>'+lunas+' dari '+n+' santri</b><b>'+pct+'</b>';bar.firstElementChild.style.width=n?lunas/n*100+'%':'0';bar.nextElementSibling.textContent=(n-lunas)+' tagihan masih perlu ditindaklanjuti.';
+const q=$('#cari').value.toLowerCase(),k=$('#kelas').value,list=S.santri.filter(s=>(s.nama+' '+s.wali+' '+kode(s)).toLowerCase().includes(q)&&(k==='Semua kelas'||(/^(VII|VIII|IX)\b/.test(s.kelas)?'MTs':'MA')===k));
+tabel($('#santri-table'),['Santri','Kelas','Nama wali','Aksi'],list.map(s=>[esc(s.nama)+' ('+kode(s)+')',esc(s.kelas),esc(s.wali),tombol('edit',s.id,'Ubah')+tombol('hapus',s.id,'Hapus')]));
+tabel($('#kabar table'),['Santri','Kesehatan','Hafalan','Kegiatan','Wali','Aksi'],S.santri.filter(s=>s.kabar).map(s=>[esc(s.nama),pill(s.kabar[0],s.kabar[0]==='Sehat'?'':'wait'),esc(s.kabar[1]),esc(s.kabar[2]),esc(s.wali),tombol('wa',s.id,'Kirim WA')]));
+const sel=$('#kabar select');sel.innerHTML=S.santri.map(s=>'<option value="'+s.id+'">'+esc(s.nama)+'</option>').join('');
+const u=cari(uid)||S.santri[0],tx=u?S.trx.filter(t=>t.sid===u.id):[],hari=new Date().toLocaleDateString('id-ID');
+$('#siapa').innerHTML=sel.innerHTML;$('#siapa').value=u?u.id:'';
+angka('uang',[[rp(u?u.saldo:0),u?u.nama:'-'],[rp(tx.filter(t=>t.nom<0&&t.tgl===hari).reduce((a,t)=>a-t.nom,0)),'Hari ini'],[tx.length,'Tercatat'],[u?'Aktif':'-','Kartu simulasi']]);
+$('#uang h3').textContent='Riwayat transaksi'+(u?' '+u.nama:'');
+tabel($('#uang table'),['Tanggal','Keterangan','Nominal','Saldo'],tx.map(t=>[t.tgl,esc(t.ket),(t.nom<0?'− ':'+ ')+rp(Math.abs(t.nom)),rp(t.saldo)]));
+angka('syahriah',[[rp(TARIF),bulan],[lunas,pct+' dari total'],[n-lunas,'Perlu konfirmasi'],[rp(n*TARIF),n+' santri']]);
+$('#syahriah h3').textContent='Daftar tagihan · '+bulan;
+tabel($('#syahriah table'),['Nama wali','Santri','Status','Aksi'],S.santri.map(s=>[esc(s.wali),esc(s.nama),pill(st(s),st(s)==='Lunas'?'':st(s)==='Terkirim'?'wait':'no'),tombol('bayar',s.id,st(s)==='Lunas'?'Batalkan lunas':'Tandai lunas')]));
+$('.schedule').innerHTML='<div class="time">Waktu</div>'+HARI.map(h=>'<div><b>'+h+'</b></div>').join('')+JAM.map(j=>'<div class="time">'+j+'</div>'+HARI.map(h=>{const s=h+' · '+j,x=S.cap[s]-isi(s);return'<button class="slot '+(x>0?'free':'full')+'" data-a="slot" data-id="'+s+'">'+(x>0?'Sisa '+x:'Penuh')+'</button>'}).join('')).join('');
+const vp=$$('#sambang .panel')[1];$('.pill',vp).textContent=S.visits.length+' terjadwal';
+tabel($('table',vp),['Wali','Santri','Jadwal','Status','Aksi'],S.visits.map((v,i)=>{const s=cari(v.sid);return[esc(s.wali),esc(s.nama),v.slot,pill(v.ok?'Dikonfirmasi':'Menunggu',v.ok?'':'wait'),(v.ok?'':tombol('ok',i,'Konfirmasi'))+tombol('batal',i,'Batalkan')]}))}
+function editSantri(s){form(s?'Ubah santri':'Tambah santri',[['nama','Nama santri',s?.nama],['kelas','Kelas',s?.kelas,['VII A','VII B','VIII A','VIII B','IX A','IX B','X','XI','XII']],['wali','Nama wali',s?.wali],['hp','Nomor WA wali, awali 62',s?.hp||'62']],d=>{if(!d.nama||!d.wali)return toast('Nama tidak boleh kosong.');if(s)Object.assign(s,d);else S.santri.push({id:S.no++,saldo:0,kabar:null,bayar:{},...d});catat(s?'Data santri diubah':'Santri baru ditambahkan',d.nama);simpan('Data santri tersimpan.')})}
+const A={
+edit:id=>editSantri(cari(id)),
+hapus:id=>{const s=cari(id);form('Hapus '+esc(s.nama)+'?',[['y','Yakin hapus?','Tidak',['Tidak','Ya, hapus']]],d=>{if(d.y==='Tidak')return;S.santri=S.santri.filter(x=>x!==s);S.trx=S.trx.filter(t=>t.sid!==s.id);S.visits=S.visits.filter(v=>v.sid!==s.id);catat('Santri dihapus',s.nama);simpan('Santri dihapus.')})},
+wa:id=>{const s=cari(id),[a,b,c]=s.kabar;window.open('https://wa.me/'+(s.hp&&s.hp.length>5?s.hp.replace(/\D/g,'').replace(/^0/,'62'):'')+'?text='+encodeURIComponent('Kabar '+s.nama+': kesehatan '+a+', hafalan '+b+', kegiatan '+c+'.'),'_blank')},
+bayar:id=>{const s=cari(id),l=s.bayar[bulan]==='Lunas';s.bayar[bulan]=l?'Belum lunas':'Lunas';catat(l?'Status lunas dibatalkan':'Syahriah lunas',s.nama+' · '+bulan);simpan('Status diperbarui.')},
+slot:slot=>{if(isi(slot)>=S.cap[slot])return toast('Jadwal ini sudah penuh.');if(ada())form('Kunjungan '+slot,[['sid','Santri','',pilih()]],d=>{if(S.visits.some(v=>v.sid==d.sid&&v.slot===slot))return toast('Santri ini sudah terdaftar di jadwal itu.');S.visits.push({sid:+d.sid,slot,ok:false});catat('Jadwal sambang dipilih',slot+' · '+cari(d.sid).nama);simpan('Kunjungan ditambahkan.')})},
+ok:i=>{S.visits[i].ok=true;simpan('Kunjungan dikonfirmasi.')},
+batal:i=>{S.visits.splice(i,1);simpan('Kunjungan dibatalkan.')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.id)});
+const klik=(p,f)=>{const b=$('#'+p+' .page-head .btn');b.removeAttribute('onclick');b.onclick=f};
+klik('santri',()=>editSantri());
+klik('kabar',()=>$$('#kabar .panel')[1].scrollIntoView({behavior:'smooth'}));
+const kp=$$('#kabar .panel')[1];$('h3',kp).textContent='Formulir kabar santri';$('.pill',kp).remove();
+const kb=$('.btn',kp);kb.removeAttribute('onclick');kb.textContent='Simpan kabar';
+kb.onclick=()=>{if(!ada())return;const s=cari($('select',kp).value),v=[$$('select',kp)[1].value,...$$('input',kp).map(i=>i.value.trim())];if(!v[1]||!v[2])return toast('Isi hafalan dan kegiatan.');s.kabar=v;catat('Kabar '+s.nama+' diperbarui',v.join(' · '));simpan('Kabar tersimpan.')};
+$('#uang .page-head').insertAdjacentHTML('afterend','<div class="filters"><select class="field" id="siapa" aria-label="Pilih santri"></select></div>');
+$('#siapa').onchange=e=>{uid=+e.target.value;render()};
+klik('uang',()=>{if(!ada())return;const s=cari(uid)||S.santri[0];form('Transaksi '+esc(s.nama),[['jenis','Jenis','Jajan',['Jajan','Isi saldo']],['nom','Nominal (Rp)',0],['ket','Keterangan','Kantin']],d=>{const n=Math.round(+d.nom)*(d.jenis==='Jajan'?-1:1);if(!n)return toast('Nominal harus lebih dari 0.');if(s.saldo+n<0)return toast('Saldo tidak cukup.');s.saldo+=n;S.trx.unshift({sid:s.id,tgl:new Date().toLocaleDateString('id-ID'),ket:d.ket,nom:n,saldo:s.saldo});catat('Transaksi uang saku',s.nama+' · '+rp(n));simpan('Transaksi tersimpan.')})});
+klik('syahriah',()=>{let n=0;S.santri.forEach(s=>{if((s.bayar[bulan]||'Belum lunas')==='Belum lunas'){s.bayar[bulan]='Terkirim';n++}});catat('Tagihan ditandai terkirim',n+' santri · '+bulan);simpan(n+' tagihan ditandai terkirim (belum ada pesan yang dikirim).')});
+const bs=$('#syahriah select');bs.onchange=()=>{bulan=bs.value;render()};
+klik('sambang',()=>form('Atur kapasitas',[['s','Jadwal',SLOT[0],SLOT],['c','Jumlah kunjungan maksimal',2]],d=>{S.cap[d.s]=Math.max(0,Math.floor(+d.c));simpan('Kapasitas disimpan.')}));
+$('#cari').removeAttribute('oninput');$('#cari').oninput=render;$('#kelas').onchange=render;
+$('.side-bottom').textContent='Data tersimpan di perangkat ini';
+$('#dashboard').insertAdjacentHTML('beforeend','<button class="link" id="reset">Kembalikan data contoh</button>');
+$('#reset').onclick=()=>form('Reset data?',[['y','Semua perubahan akan hilang','Tidak',['Tidak','Ya, reset']]],d=>{if(d.y!=='Tidak'){S=awal();simpan('Data contoh dikembalikan.')}});
+function showPage(id){if(!labels[id])id='dashboard';if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);$$('.page').forEach(p=>p.classList.toggle('show',p.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('#crumb').textContent=labels[id];scrollTo(0,0)}
+$$('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+const mq=matchMedia('(max-width:560px)'),names=()=>$$('[data-short]').forEach(e=>e.textContent=mq.matches?e.dataset.short:e.dataset.full);mq.addEventListener('change',names);names();
+addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
+render();showPage(location.hash.slice(1));
 </script>
 </body></html>
